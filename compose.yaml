@@ -1,0 +1,22 @@
+﻿services:
+  seq:
+    image: datalust/seq:latest
+    environment:
+      ACCEPT_EULA: Y
+      SEQ_FIRSTRUN_ADMINPASSWORD: "admin"
+    ports:
+      - "5341:5341"
+      - "8080:80"
+
+  web-api:
+    image: web-api
+    build:
+      context: .
+      dockerfile: src/Web.Api/Dockerfile
+    ports:
+      - "5014:8080"  # Только HTTP
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080  # Только HTTP!
+    depends_on:
+      - seq

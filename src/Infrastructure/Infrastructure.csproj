@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+      <RootNamespace>Infrastructure</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Infra -->
+        <PackageReference Include="AspNetCore.HealthChecks.NpgSql" />
+        <PackageReference Include="EFCore.NamingConventions" />
+        <PackageReference Include="JetBrains.Annotations" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+        <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" />
+        <PackageReference Include="Newtonsoft.Json" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
+        <!-- Blockchain SDKs -->
+        <PackageReference Include="Nethereum.Web3" />
+        <PackageReference Include="Nethereum.Accounts" />
+        <PackageReference Include="Nethereum.HdWallet" />
+        <PackageReference Include="Nethereum.StandardTokenEIP20" />
+        <PackageReference Include="Solnet.Rpc" />
+        <PackageReference Include="Solnet.Wallet" />
+        <PackageReference Include="Solnet.Programs" />
+        <PackageReference Include="Solana.Metaplex" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Application\Application.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="ArchitectureTests" />
+    </ItemGroup>
+
+</Project>
